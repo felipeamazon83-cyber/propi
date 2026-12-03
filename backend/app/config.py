@@ -20,14 +20,24 @@ class Settings(BaseSettings):
     stripe_fee_percent: float = 0.015
     stripe_fixed_fee_cents: int = 25
 
-    cors_origins: str = "https://propi-kohl.vercel.app,http://localhost:3000,http://localhost:5173"
-    app_url: str = "http://localhost:3000"
+    cors_origins: str = (
+        "https://tupropi.app,"
+        "https://www.tupropi.app,"
+        "https://propi-kohl.vercel.app,"
+        "http://localhost:3000,"
+        "http://localhost:5173"
+    )
+    app_url: str = "https://tupropi.app"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property
     def cors_origins_list(self) -> list[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        return [
+            origin.strip().rstrip("/")
+            for origin in self.cors_origins.split(",")
+            if origin.strip()
+        ]
 
 
 settings = Settings()
