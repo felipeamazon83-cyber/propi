@@ -262,18 +262,26 @@ export default function SettingsPage() {
     setTimeout(() => setCopied(false), 2000);
   }
 
-  if (loading) return <main className="glow mx-auto min-h-screen max-w-5xl p-5 sm:p-8 text-slate-300">Cargando configuración…</main>;
+  if (loading) {
+    return (
+      <main className="glow mx-auto min-h-screen w-full max-w-5xl min-w-0 overflow-x-hidden p-4 sm:p-8 text-slate-300">
+        Cargando configuración…
+      </main>
+    );
+  }
 
   return (
-    <main className="glow mx-auto min-h-screen max-w-5xl px-4 py-6 sm:px-5 sm:py-10">
-      <header className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
-        <div>
+    <main className="glow mx-auto min-h-screen w-full max-w-5xl min-w-0 overflow-x-hidden px-3 py-5 sm:px-5 sm:py-10">
+      <header className="mb-6 flex min-w-0 flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
           <p className="text-sm font-bold text-orange-300">
             · {t('Settings.sectionBadge')}
           </p>
 
-          <div className="mt-3">
-            <h1 className="text-3xl font-black sm:text-4xl text-white">{business ? business.name : 'Configura tu negocio'}</h1>
+          <div className="mt-3 min-w-0">
+            <h1 className="break-words text-2xl font-black sm:text-4xl text-white">
+              {business ? business.name : 'Configura tu negocio'}
+            </h1>
             <p className="mt-1 text-sm text-slate-400">
               {t('Settings.subtitle')}
             </p>
@@ -281,64 +289,93 @@ export default function SettingsPage() {
         </div>
       </header>
 
-      {error && <p className="mt-5 rounded-lg bg-red-500/10 border border-red-500/20 p-3 text-red-400">{error}</p>}
-      {message && <p className="mt-5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-3 text-emerald-400">{message}</p>}
+      {error && (
+        <p className="mt-5 break-words rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
+          {error}
+        </p>
+      )}
+      {message && (
+        <p className="mt-5 break-words rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-400">
+          {message}
+        </p>
+      )}
 
-      <section className="card mt-6 sm:mt-8">
+      <section className="card mt-6 w-full max-w-full min-w-0 overflow-x-hidden sm:mt-8">
         <h2 className="text-xl font-bold text-white">{t('Settings.section1Title')}</h2>
-        <form onSubmit={saveBusiness} className="mt-4 grid gap-3 sm:grid-cols-2">
-          <label>
-            {t('Settings.tradeName')}
-            <input className="field mt-1" name="name" required defaultValue={business?.name || ''} />
+        <form onSubmit={saveBusiness} className="mt-4 grid w-full min-w-0 gap-4 sm:grid-cols-2">
+          <label className="block min-w-0">
+            <span className="block text-sm font-medium text-slate-200">{t('Settings.tradeName')}</span>
+            <input
+              className="field mt-1.5 w-full min-w-0 max-w-full"
+              name="name"
+              required
+              defaultValue={business?.name || ''}
+            />
           </label>
-          <label>
-            {t('Settings.legalName')}
-            <input className="field mt-1" name="legal_name" defaultValue={business?.legal_name || ''} />
+          <label className="block min-w-0">
+            <span className="block text-sm font-medium text-slate-200">{t('Settings.legalName')}</span>
+            <input
+              className="field mt-1.5 w-full min-w-0 max-w-full"
+              name="legal_name"
+              defaultValue={business?.legal_name || ''}
+            />
           </label>
 
-          <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-slate-300">{t('Settings.logoLabel')}</label>
-            <div className="mt-2 flex items-center gap-4">
+          <div className="min-w-0 sm:col-span-2">
+            <span className="block text-sm font-medium text-slate-300">{t('Settings.logoLabel')}</span>
+            <div className="mt-2.5 flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
               {logoPreview ? (
                 <img
                   src={logoPreview}
                   alt="Vista previa del logo"
-                  className="h-16 w-16 rounded-xl border border-white/10 object-cover shadow"
+                  className="h-16 w-16 shrink-0 rounded-xl border border-white/10 object-cover shadow"
                 />
               ) : (
-                <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-dashed border-white/20 bg-white/5 text-2xl font-bold text-orange-400">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-dashed border-white/20 bg-white/5 text-2xl font-bold text-orange-400">
                   {business?.name?.charAt(0) || 'R'}
                 </div>
               )}
 
-              <div className="flex flex-col gap-1">
+              <div className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
                 <input
                   type="file"
                   accept="image/png, image/jpeg, image/webp"
                   onChange={handleImageChange}
-                  className="text-xs text-slate-400 file:mr-3 file:rounded-lg file:border-0 file:bg-orange-500/20 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-orange-300 hover:file:bg-orange-500/30"
+                  className="w-full max-w-full min-w-0 text-xs text-slate-400 file:mr-2.5 file:rounded-lg file:border-0 file:bg-orange-500/20 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-orange-300 hover:file:bg-orange-500/30"
                 />
-                <span className="text-[11px] text-slate-500">{t('Settings.logoFormats')}</span>
+                <span className="break-words text-[11px] text-slate-500">{t('Settings.logoFormats')}</span>
               </div>
             </div>
           </div>
 
-          <label>
-            {t('Settings.country')}
-            <input className="field mt-1" name="country" required maxLength={2} defaultValue={business?.country || 'ES'} />
+          <label className="block min-w-0">
+            <span className="block text-sm font-medium text-slate-200">{t('Settings.country')}</span>
+            <input
+              className="field mt-1.5 w-full min-w-0 max-w-full"
+              name="country"
+              required
+              maxLength={2}
+              defaultValue={business?.country || 'ES'}
+            />
           </label>
-          <label>
-            {t('Settings.currency')}
-            <input className="field mt-1" name="currency" required maxLength={3} defaultValue={business?.currency || 'EUR'} />
+          <label className="block min-w-0">
+            <span className="block text-sm font-medium text-slate-200">{t('Settings.currency')}</span>
+            <input
+              className="field mt-1.5 w-full min-w-0 max-w-full"
+              name="currency"
+              required
+              maxLength={3}
+              defaultValue={business?.currency || 'EUR'}
+            />
           </label>
 
-          <label className="sm:col-span-2 block">
-            {t('Settings.feeTitle')}
+          <label className="block min-w-0 sm:col-span-2">
+            <span className="block text-sm font-medium text-slate-200">{t('Settings.feeTitle')}</span>
             <p className="mt-1 text-xs font-normal text-slate-400">
               {t('Settings.feeSubtitle')}
             </p>
             <select
-              className="field mt-2 w-full"
+              className="field mt-2 w-full min-w-0 max-w-full truncate pr-8"
               name="fee_payer"
               key={business?.fee_payer || 'business'}
               defaultValue={business?.fee_payer || 'business'}
@@ -348,18 +385,21 @@ export default function SettingsPage() {
             </select>
           </label>
 
-          <button className="btn btn-primary sm:col-span-2">{business ? t('Settings.saveData') : 'Crear mi negocio'}</button>
+          <button type="submit" className="btn btn-primary w-full min-w-0 sm:col-span-2">
+            {business ? t('Settings.saveData') : 'Crear mi negocio'}
+          </button>
         </form>
       </section>
 
       {business && (
         <>
-          <section className="card mt-5">
+          <section className="card mt-5 w-full max-w-full min-w-0 overflow-x-hidden">
             <h2 className="text-xl font-bold text-white">{t('Settings.section2Title')}</h2>
             <p className="mt-1 text-sm text-slate-400">
               {t('Settings.stripeNotice')}
             </p>
             <button
+              type="button"
               className="btn btn-secondary mt-3"
               onClick={async () => {
                 try {
@@ -382,39 +422,36 @@ export default function SettingsPage() {
                 employees.map((employee) => (
                   <div
                     key={employee.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-4 text-slate-200"
+                    className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-4 text-slate-200"
                   >
-                    <div className="flex flex-col">
-                      <p className="font-semibold text-white">{employee.name}</p>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <p className="truncate font-semibold text-white">{employee.name}</p>
                       {employee.email ? (
-                        <p className="text-xs text-slate-400">{employee.email}</p>
+                        <p className="truncate text-xs text-slate-400">{employee.email}</p>
                       ) : (
-                        <span className="text-[11px] text-amber-400/80 italic">⚠️ Sin correo asignado</span>
+                        <span className="text-[11px] italic text-amber-400/80">⚠️ Sin correo asignado</span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      {/* ESTADO DE ACTIVACIÓN SIMPLIFICADO (ONBOARDING INTERACTIVO COMPLETO) */}
+                    <div className="flex flex-wrap items-center gap-2">
                       {employee.stripe_status === 'active' || employee.stripe_onboarding_completed ? (
                         <span className="rounded-full border border-emerald-500/30 bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-400">
                           ✅ Activo
                         </span>
                       ) : (
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => void handleReissueLink(employee)}
-                            className="flex items-center gap-1.5 rounded-lg border border-orange-500/30 bg-orange-500/20 px-3 py-1.5 text-xs font-semibold text-orange-300 transition-colors hover:bg-orange-500/30 cursor-pointer"
-                          >
-                            <span>{t('Settings.pendingIban')}</span>
-                          </button>
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => void handleReissueLink(employee)}
+                          className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-orange-500/30 bg-orange-500/20 px-3 py-1.5 text-xs font-semibold text-orange-300 transition-colors hover:bg-orange-500/30"
+                        >
+                          <span>{t('Settings.pendingIban')}</span>
+                        </button>
                       )}
 
                       <button
                         type="button"
                         onClick={() => setDeleteModal({ type: 'employee', id: employee.id, name: employee.name })}
-                        className="ml-1 flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-500/20 hover:text-red-400"
+                        className="ml-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-500/20 hover:text-red-400"
                         title={`Eliminar a ${employee.name}`}
                       >
                         ✕
@@ -427,30 +464,47 @@ export default function SettingsPage() {
               )}
             </div>
 
-            <form className="mt-4 grid gap-2 sm:grid-cols-2" onSubmit={addEmployee}>
-              <input className="field" name="name" required placeholder="Nombre del empleado" />
-              <div className="flex gap-2">
-                <input className="field w-full" name="email" type="email" placeholder="Correo electrónico" />
-                <button className="btn btn-primary whitespace-nowrap">{t('Settings.addMember')}</button>
+            <form className="mt-4 grid min-w-0 gap-2 sm:grid-cols-2" onSubmit={addEmployee}>
+              <input
+                className="field w-full min-w-0 max-w-full"
+                name="name"
+                required
+                placeholder="Nombre del empleado"
+              />
+              <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
+                <input
+                  className="field w-full min-w-0 max-w-full flex-1"
+                  name="email"
+                  type="email"
+                  placeholder="Correo electrónico"
+                />
+                <button type="submit" className="btn btn-primary shrink-0 whitespace-nowrap">
+                  {t('Settings.addMember')}
+                </button>
               </div>
             </form>
           </section>
 
-          <section className="card mt-5">
+          <section className="card mt-5 w-full max-w-full min-w-0 overflow-x-hidden">
             <h2 className="text-xl font-bold text-white">{t('Settings.section3Title')}</h2>
-            <form className="mt-4 grid gap-3 sm:grid-cols-2" onSubmit={addLocation}>
-              <input className="field" name="name" required placeholder="Mesa 1 / Barra / Terraza" />
-              <select className="field" name="type">
+            <form className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2" onSubmit={addLocation}>
+              <input
+                className="field w-full min-w-0 max-w-full"
+                name="name"
+                required
+                placeholder="Mesa 1 / Barra / Terraza"
+              />
+              <select className="field w-full min-w-0 max-w-full" name="type">
                 <option value="table">{t('Settings.tableLabel')}</option>
                 <option value="bar">Barra</option>
                 <option value="area">Zona / Terraza</option>
               </select>
-              <select className="field" name="mode">
+              <select className="field w-full min-w-0 max-w-full" name="mode">
                 <option value="employee">{t('Settings.modeClientChoice')}</option>
                 <option value="team">Bote común (Pool)</option>
                 <option value="custom">Personalizado</option>
               </select>
-              <select className="field" name="employee">
+              <select className="field w-full min-w-0 max-w-full" name="employee">
                 <option value="">{t('Settings.modeNoEmployee')}</option>
                 {employees
                   .filter((employee) => employee.active)
@@ -460,49 +514,60 @@ export default function SettingsPage() {
                     </option>
                   ))}
               </select>
-              <label>
-                {t('Settings.employeeShare')}
-                <input className="field mt-1" name="percentage" type="number" min="0" max="100" defaultValue="100" />
+              <label className="block min-w-0">
+                <span className="block text-sm font-medium text-slate-200">{t('Settings.employeeShare')}</span>
+                <input
+                  className="field mt-1.5 w-full min-w-0 max-w-full"
+                  name="percentage"
+                  type="number"
+                  min="0"
+                  max="100"
+                  defaultValue="100"
+                />
               </label>
-              <label>
-                {t('Settings.suggestedTips')}
-                <input className="field mt-1" name="tips" defaultValue="1,2,3,5" />
+              <label className="block min-w-0">
+                <span className="block text-sm font-medium text-slate-200">{t('Settings.suggestedTips')}</span>
+                <input
+                  className="field mt-1.5 w-full min-w-0 max-w-full"
+                  name="tips"
+                  defaultValue="1,2,3,5"
+                />
               </label>
-              <button className="btn btn-primary sm:col-span-2" disabled={!employees.length}>
+              <button type="submit" className="btn btn-primary w-full min-w-0 sm:col-span-2" disabled={!employees.length}>
                 {t('Settings.createQrNfc')}
               </button>
             </form>
 
-            <div className="mt-6 rounded-2xl border border-orange-500/20 bg-orange-500/5 p-4 sm:p-5">
+            <div className="mt-6 min-w-0 rounded-2xl border border-orange-500/20 bg-orange-500/5 p-4 sm:p-5">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500/20 text-lg">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-500/20 text-lg">
                   📲
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-base font-bold text-white">{t('Settings.nfcBoxTitle')}</h3>
                   <p className="text-xs text-slate-400">{t('Settings.nfcBoxSubtitle')}</p>
                 </div>
               </div>
 
-              <div className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
-                <div className="rounded-xl border border-white/5 bg-slate-900/60 p-3.5">
+              <div className="mt-4 grid min-w-0 gap-3 text-sm sm:grid-cols-3">
+                <div className="min-w-0 rounded-xl border border-white/5 bg-slate-900/60 p-3.5">
                   <div className="flex items-center gap-2 font-semibold text-orange-300">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500/20 text-xs font-bold text-orange-400">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-500/20 text-xs font-bold text-orange-400">
                       1
                     </span>
-                    {t('Settings.nfcStep1Title')}
+                    <span className="min-w-0">{t('Settings.nfcStep1Title')}</span>
                   </div>
                   <p className="mt-1.5 text-xs text-slate-300">
                     {t('Settings.nfcStep1Desc')}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-white/5 bg-slate-900/60 p-3.5">
+                <div className="min-w-0 rounded-xl border border-white/5 bg-slate-900/60 p-3.5">
                   <div className="flex items-center gap-2 font-semibold text-orange-300">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500/20 text-xs font-bold text-orange-400">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-500/20 text-xs font-bold text-orange-400">
                       2
                     </span>
-                    {t('Settings.nfcStep2Title')}
+                    <span className="min-w-0">{t('Settings.nfcStep2Title')}</span>
                   </div>
                   <p className="mt-1.5 text-xs text-slate-300">
                     {t('Settings.nfcStep2Desc')}
@@ -535,12 +600,12 @@ export default function SettingsPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-white/5 bg-slate-900/60 p-3.5">
+                <div className="min-w-0 rounded-xl border border-white/5 bg-slate-900/60 p-3.5">
                   <div className="flex items-center gap-2 font-semibold text-orange-300">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500/20 text-xs font-bold text-orange-400">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-500/20 text-xs font-bold text-orange-400">
                       3
                     </span>
-                    {t('Settings.nfcStep3Title')}
+                    <span className="min-w-0">{t('Settings.nfcStep3Title')}</span>
                   </div>
                   <p className="mt-1.5 text-xs text-slate-300">
                     {t('Settings.nfcStep3Desc')}
@@ -551,14 +616,15 @@ export default function SettingsPage() {
 
             <div className="mt-5 space-y-3">
               {locations.map((location) => {
-                const publicUrl = typeof window !== 'undefined'
-                  ? `${window.location.origin}/l/${location.public_token}`
-                  : location.url;
+                const publicUrl =
+                  typeof window !== 'undefined'
+                    ? `${window.location.origin}/l/${location.public_token}`
+                    : location.url;
 
                 return (
-                  <article className="rounded-xl border border-white/10 bg-white/5 p-4" key={location.id}>
-                    <b className="text-white">{location.name}</b>
-                    <p className="mt-1 text-sm text-slate-400">
+                  <article className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-4" key={location.id}>
+                    <b className="break-words text-white">{location.name}</b>
+                    <p className="mt-1 break-words text-sm text-slate-400">
                       {location.distribution_mode} · {location.employee_percentage}% empleado ·{' '}
                       {location.suggested_amounts.join(' €, ')} €
                     </p>
@@ -583,15 +649,20 @@ export default function SettingsPage() {
                         href={`${apiUrl}/public/locations/${location.public_token}/card.png`}
                         download={`tarjeta-propi-${location.name}.png`}
                       >
-                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                          />
                         </svg>
                         {t('Settings.tableCard')}
                       </a>
 
                       <button
                         type="button"
-                        className="btn ml-auto border border-red-500/20 bg-red-500/10 text-red-400 transition-colors hover:bg-red-500/20"
+                        className="btn border border-red-500/20 bg-red-500/10 text-red-400 transition-colors hover:bg-red-500/20 sm:ml-auto"
                         onClick={() => setDeleteModal({ type: 'location', id: location.id, name: location.name })}
                       >
                         {t('Settings.delete')}
@@ -621,11 +692,12 @@ export default function SettingsPage() {
                 type="text"
                 readOnly
                 value={activeModalLink.url}
-                className="w-full bg-transparent px-2 text-xs text-slate-300 outline-none"
+                className="w-full min-w-0 bg-transparent px-2 text-xs text-slate-300 outline-none"
               />
               <button
+                type="button"
                 onClick={handleCopyLink}
-                className="whitespace-nowrap rounded bg-orange-500 px-3 py-1 text-xs font-bold text-slate-950 transition-colors hover:bg-orange-400"
+                className="shrink-0 whitespace-nowrap rounded bg-orange-500 px-3 py-1 text-xs font-bold text-slate-950 transition-colors hover:bg-orange-400"
               >
                 {copied ? '¡Copiado!' : 'Copiar'}
               </button>
@@ -641,6 +713,7 @@ export default function SettingsPage() {
                 Abrir enlace ↗
               </a>
               <button
+                type="button"
                 onClick={() => setActiveModalLink(null)}
                 className="rounded-lg bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-slate-700"
               >
